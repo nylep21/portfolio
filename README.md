@@ -1,6 +1,6 @@
-# Hi, I'm (your name) 👋
+# Hi, I'm Nyle Patel👋
 
-**(Your major) student · Future data analyst**
+Fintech and Finance student · Future Data Analyst
 
 <!-- Mission 3: put your photo on the line below. -->
 (Your photo goes here.)
@@ -8,7 +8,7 @@
 ## About me
 
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
-(Write two or three sentences about yourself: what you study, what you enjoy, and the job you would like one day.)
+Im currently studying Fintech and Finance, graduating May 2027. I really am enjoying the creation opportunities with AI as well as following how many new fintechs are improving the lives of many small to medium businesses/consumers. I'm a big Liverpool FC fan (shout out The Reds) and love spending time with family and friends. My aspirations are to also build my own fintech, but also help major banks join up with fintechs to provide a more accessible and efficient process for financial wellness.  
 
 ## My skills
 
@@ -16,11 +16,11 @@
 
 | Skill | My level (1–5) |
 | --- | --- |
-| Excel | 3 |
-| Python | 1 |
-| Data visualization | 2 |
-| Machine learning | 1 |
-| Presenting to a team | 3 |
+| Excel | 4 |
+| Python | 3 |
+| Data visualization | 3 |
+| Machine learning | 3 |
+| Presenting to a team | 5 |
 
 ## My projects
 
