@@ -30,4 +30,5 @@ Im currently studying Fintech and Finance, graduating May 2027. I really am enjo
 
 ## Contact
 
-- LinkedIn: (paste your LinkedIn link here, or delete this line)
+- LinkedIn: https://www.linkedin.com/in/nyle-patel/
+
