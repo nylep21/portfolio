@@ -11,17 +11,7 @@ Fintech and Finance student · Future Data Analyst
 <!-- Mission 1: replace the line below with 2 or 3 sentences about you. -->
 Im currently studying Fintech and Finance, graduating May 2027. I really am enjoying the creation opportunities with AI as well as following how many new fintechs are improving the lives of many small to medium businesses/consumers. I'm a big Liverpool FC fan (shout out The Reds) and love spending time with family and friends. My aspirations are to also build my own fintech, but also help major banks join up with fintechs to provide a more accessible and efficient process for financial wellness.  
 
-## My skills
 
-<!-- Mission 1: change each number. 1 = just starting, 5 = expert. -->
-
-| Skill | My level (1–5) |
-| --- | --- |
-| Excel | 4 |
-| Python | 3 |
-| Data visualization | 3 |
-| Machine learning | 3 |
-| Presenting to a team | 5 |
 
 ## My projects
 
