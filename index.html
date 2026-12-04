@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyle Patel | Portfolio</title>
+  <meta name="description" content="Nyle Patel – Finance and Fintech student at the University of Delaware seeking a data analyst role.">
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --ink: #1f2a37;
+      --muted: #5b6b7c;
+      --line: #e3e8ee;
+      --primary: #1e3a5f;
+      --accent: #2f7d79;
+      --accent-soft: #e6f2f1;
+      --radius: 14px;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    a { color: var(--accent); }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+    }
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    nav ul a:hover { color: var(--primary); }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2a5470 60%, #2f7d79 100%);
+      color: #fff;
+      padding: 72px 0 64px;
+    }
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+    .hero img {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+      background: #dfe7ee;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+    .hero p.headline {
+      margin-top: 10px;
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .hero .cta {
+      display: inline-block;
+      margin-top: 22px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .hero .cta:hover { background: var(--accent-soft); }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    section + section { border-top: 1px solid var(--line); }
+
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .about p {
+      font-size: 1.08rem;
+      color: var(--ink);
+      max-width: 760px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stack { display: grid; gap: 18px; }
+
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .role-head h3 {
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .org {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .card ul {
+      margin-top: 14px;
+      padding-left: 20px;
+      color: #374151;
+    }
+    .card li + li { margin-top: 8px; }
+
+    .label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 28px 0 12px;
+    }
+
+    /* Education */
+    .edu-detail { margin-top: 12px; color: #374151; }
+    .edu-detail strong { color: var(--ink); }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      background: var(--accent-soft);
+      color: #1f5f5b;
+      border: 1px solid #cfe5e3;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .tag.neutral {
+      background: #eef2f6;
+      color: #334155;
+      border-color: #dde4ec;
+    }
+    .skill-group + .skill-group { margin-top: 22px; }
+    .skill-group h3 {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    a.project {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    a.project:hover,
+    a.project:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 24px rgba(16, 24, 40, 0.1);
+      outline: none;
+    }
+    .project .num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .project h3 {
+      margin-top: 6px;
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .project .go {
+      display: inline-block;
+      margin-top: 16px;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .contact-card p { color: var(--muted); }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 28px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Phone layout */
+    @media (max-width: 720px) {
+      nav ul { display: none; }
+      header { padding: 48px 0 44px; }
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 22px;
+      }
+      .hero img { width: 136px; height: 136px; }
+      .hero h1 { font-size: 2rem; }
+      .hero p.headline { font-size: 1.02rem; }
+      section { padding: 40px 0; }
+      h2 { font-size: 1.35rem; }
+      .card { padding: 20px; }
+      .meta { text-align: left; white-space: normal; }
+      .projects { grid-template-columns: 1fr; }
+      .contact-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="container">
+      <a class="brand" href="#top">Nyle Patel</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="top">
+    <div class="container hero">
+      <img src="https://github.com/user-attachments/assets/0a4e9cc1-5d10-4fa4-9e8c-ab42ffe820bc" alt="Photo of Nyle Patel">
+      <div>
+        <h1>Nyle Patel</h1>
+        <p class="headline">Finance &amp; Fintech student at the University of Delaware, seeking a data analyst role</p>
+        <a class="cta" href="#projects">View my projects</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <div class="container">
+        <h2>About me</h2>
+        <p>
+          I'm a Finance and Fintech student at the University of Delaware's Lerner College of Business and Economics (graduating May 2027, 3.65 GPA, Dean's List), with coursework in business analytics, unstructured data analysis, machine learning for business and programming.
+          In consulting work, I've used U.S. Census Bureau, CBO and OSHA datasets to analyze a client's target customers and turned the findings into a recommendation presented in a client deck.
+          I work in Python, R Studio and Excel, and I'm looking for a data analyst role where I can turn data into clear decisions.
+        </p>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <div class="stack">
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>Professional Development Director</h3>
+                <div class="org">Ascend Consulting Group – UD Chapter</div>
+              </div>
+              <div class="meta">May 2026 – Present<br>Newark, DE</div>
+            </div>
+            <ul>
+              <li>Co-designed a six-week analyst training curriculum from the ground up, covering consulting frameworks (MECE, Porter's Five Forces), user-interview methods and professional client communication standards ahead of real client work.</li>
+              <li>Co-led weekly live training sessions for the chapter's founding cohort of 30+ student analysts, taking members from onboarding through a capstone client-simulation project with final analyst presentations.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>Summer Intern – Fintech Consulting &amp; Portfolio Engagement</h3>
+                <div class="org">GrowthStage Incubator – CAFE</div>
+              </div>
+              <div class="meta">June 2026 – Aug 2026<br>Newark, DE</div>
+            </div>
+            <ul>
+              <li>Embedded in a fintech-focused startup incubator, guiding target market strategy and customer discovery through 1-on-1 advisory sessions that assessed operational challenges and strategic priorities.</li>
+              <li>Recognized by incubator leadership for proactively creating new value across the portfolio, including designing and launching the "Builder's Table," a monthly accountability program for founders, and building its session framework.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>Founding External Consulting Lead &amp; Member</h3>
+                <div class="org">Delaware Consulting Club</div>
+              </div>
+              <div class="meta">Sep 2025 – June 2026<br>Newark, DE</div>
+            </div>
+            <ul>
+              <li>Co-founded the club's external consulting arm and co-led all external engagements, delivering market analysis and go-to-market strategy for a construction-sector client.</li>
+              <li>Conducted data-driven target customer analysis using U.S. Census Bureau, CBO and OSHA datasets; recommended a direct jobsite sales model backed by conversion research showing 5–10x higher yield vs. cold outreach, and presented it in a client deck.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>Accounting Assistant Intern</h3>
+                <div class="org">Biotek ReMEDys'</div>
+              </div>
+              <div class="meta">June 2025 – Aug 2025<br>Dec 2025 – Feb 2026<br>Newcastle, DE</div>
+            </div>
+            <ul>
+              <li>Executed month-end closing procedures and financial reconciliations, including processing 750+ prior authorizations, claims and vendor invoice inputs, gaining exposure to healthcare finance operations.</li>
+              <li>Processed specialty drug billing for high-cost pharmaceutical inventory while managing 500+ accounts payable transactions with significantly higher dollar amounts than traditional retail pharmacy operations.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>Member, New Member Mentor</h3>
+                <div class="org">Alpha Kappa Psi</div>
+              </div>
+              <div class="meta">Nov 2024 – Present<br>Newark, DE</div>
+            </div>
+            <ul>
+              <li>Mentored three consecutive new member classes (~20 members each) through the fraternity's professional assessment, coaching an assigned new member on presentation delivery and structured answers to behavioral interview questions.</li>
+              <li>Attend weekly chapter meetings, professional development and networking events, and contribute to volunteer initiatives; completed a rigorous career training program through new member orientation.</li>
+            </ul>
+          </article>
+
+          <span class="label">Volunteer</span>
+
+          <article class="card">
+            <div class="role-head">
+              <div>
+                <h3>New-Student Orientation Ambassador</h3>
+                <div class="org">University of Delaware</div>
+              </div>
+              <div class="meta">May 2025 – Sept 2025<br>Newark, DE</div>
+            </div>
+            <ul>
+              <li>Helped 4,000+ new students transition to campus by providing guidance and fostering inclusivity during their first year.</li>
+              <li>Served as an official representative of the Office of Orientation and Transition Programs, showing professionalism and leadership through in-person and digital communication.</li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <article class="card">
+          <div class="role-head">
+            <div>
+              <h3>Bachelor of Science – Finance, Fintech</h3>
+              <div class="org">University of Delaware, Lerner College of Business and Economics</div>
+            </div>
+            <div class="meta">Expected May 2027<br>Newark, DE</div>
+          </div>
+          <p class="edu-detail"><strong>GPA:</strong> 3.65 / 4.0 &nbsp;·&nbsp; <strong>Dean's List:</strong> Fall 2024, Spring 2025, Fall 2025, Spring 2026</p>
+          <span class="label">Relevant coursework</span>
+          <div class="tags">
+            <span class="tag neutral">Business Analytics</span>
+            <span class="tag neutral">Unstructured Data Analysis</span>
+            <span class="tag neutral">Machine Learning for Business</span>
+            <span class="tag neutral">Programming Business Applications</span>
+            <span class="tag neutral">Fintech &amp; Data Science for Finance</span>
+            <span class="tag neutral">Fundamentals of Fintech</span>
+            <span class="tag neutral">Current Topics in Fintech</span>
+            <span class="tag neutral">Investments</span>
+            <span class="tag neutral">Banking &amp; Monetary Policy</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="card">
+          <div class="skill-group">
+            <h3>Data &amp; programming</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">R Studio</span>
+              <span class="tag">Microsoft Excel</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Business tools</h3>
+            <div class="tags">
+              <span class="tag">Microsoft PowerPoint</span>
+              <span class="tag">QuickBooks</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>AI tools</h3>
+            <div class="tags">
+              <span class="tag">ChatGPT</span>
+              <span class="tag">Claude</span>
+              <span class="tag">Gemini</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Certifications</h3>
+            <div class="tags">
+              <span class="tag neutral">Bloomberg Finance Fundamentals (BFF) – Bloomberg L.P., Aug 2025</span>
+              <span class="tag neutral">AI Fluency for Students &amp; AI Fluency Framework &amp; Foundations – Anthropic, Mar 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="container">
+        <h2>My projects</h2>
+        <div class="projects">
+          <a class="card project" href="projects/project-1.html">
+            <div class="num">Project 01</div>
+            <h3>My first project</h3>
+            <span class="go">View project →</span>
+          </a>
+          <a class="card project" href="projects/project-2.html">
+            <div class="num">Project 02</div>
+            <h3>My second project</h3>
+            <span class="go">View project →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <div class="card contact-card">
+          <p>The best way to reach me is on LinkedIn.</p>
+          <a class="btn" href="https://www.linkedin.com/in/nyle-patel" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Nyle Patel
+  </footer>
+
+</body>
+</html>
